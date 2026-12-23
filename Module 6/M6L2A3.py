@@ -1,12 +1,13 @@
 import pygame
 done=False
 def main():
+    global done
     pygame.init()
     screen_width=500
     screen_height=500
     window=pygame.display.set_mode((screen_width,screen_height))
     pygame.display.set_caption("Welcome")
-    colors={"id1":pygame.color("white"),"id2":pygame.color("purple"), "id3":pygame.color("red"),"id4":pygame.color("green"), "id5":pygame.color("blue")}
+    colors={"id1":pygame.Color("white"),"id2":pygame.Color("purple"), "id3":pygame.Color("red"),"id4":pygame.Color("green"), "id5":pygame.Color("blue")}
     currentcolor=colors["id1"]
     x=100
     y=100
@@ -19,9 +20,9 @@ def main():
                 done=True
         call=pygame.key.get_pressed()
         if call[pygame.K_DOWN]:
-            y-=3
-        elif call[pygame.K_UP]:
             y+=3
+        elif call[pygame.K_UP]:
+            y-=3
         elif call[pygame.K_LEFT]:
             x-=3
         elif call[pygame.K_RIGHT]:
@@ -38,4 +39,10 @@ def main():
             currentcolor=colors["id5"]
         else:
             currentcolor=colors["id1"]
+        window.fill((0,0,0))
+        pygame.draw.rect(window,currentcolor,(x,y,width,height))
+        pygame.display.flip()
+        clock.tick(60)
     pygame.quit()
+if __name__=="__main__":
+    main()
